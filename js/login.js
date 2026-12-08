@@ -19,18 +19,28 @@ window.addEventListener("load", function(){
 });
 
 function wrong_pwd(){
-    const wrong_pwd = "<div> Wrong Password. Try Again </div>";
+    const wrong_pwd = "<div> Answer: password = 'password' </div>";
+    return wrong_pwd;
+}
+function wrong_username(){
+    const wrong_pwd = "<div> Please enter any username. </div>";
     return wrong_pwd;
 }
 const login_button = document.querySelector("#login-button");
 let wrong = false;
 login_button.addEventListener("click", () => {
-    const passwordInput = document.querySelector("#exampleInputPassword1");
-
-    if (passwordInput.value === "password") {
+    const usernameInput = document.querySelector("#input-username");
+    const passwordInput = document.querySelector("#input-password");
+    //password must be valid and any username must be entered
+    if (passwordInput.value === "password" && usernameInput.value != "") {
         window.location.href = "welcome.html";
-    } else if (wrong === false) {
-        passwordInput.insertAdjacentHTML("afterend", wrong_pwd());
+    } else if(wrong === false){
+        if (usernameInput.value === ""){
+            usernameInput.insertAdjacentHTML("afterend", wrong_username());
+        }
+        if (passwordInput.value != "password"){
+            passwordInput.insertAdjacentHTML("afterend", wrong_pwd());
+        }
         wrong = true;
     }
 });
